@@ -4,7 +4,9 @@
 namespace Display {
 
 void setup();
-void update(uint16_t co2Concentration, float temperature,
-            float relativeHumidity);
+void drawSensor(uint16_t co2Concentration, float temperature,
+                float relativeHumidity);
+
+void drawMenu(const char* label, const char* value);
 
 }  // namespace Display

@@ -54,7 +54,7 @@ void setup() {
   //
 }
 
-void update(uint16_t &co2Concentration, float &temperature,
+bool update(uint16_t &co2Concentration, float &temperature,
             float &relativeHumidity) {
   bool dataReady = false;
 
@@ -63,18 +63,21 @@ void update(uint16_t &co2Concentration, float &temperature,
     Serial.print("Error trying to execute getDataReadyStatus(): ");
     errorToString(error, errorMessage, sizeof errorMessage);
     Serial.println(errorMessage);
-    return;
+    return false;
   }
-  while (!dataReady) {
-    delay(100);
-    error = sensor.getDataReadyStatus(dataReady);
-    if (error != NO_ERROR) {
-      Serial.print("Error trying to execute getDataReadyStatus(): ");
-      errorToString(error, errorMessage, sizeof errorMessage);
-      Serial.println(errorMessage);
-      return;
-    }
+  if (!dataReady) {
+    return false;
   }
+  // while (!dataReady) {
+  //   delay(100);
+  //   error = sensor.getDataReadyStatus(dataReady);
+  //   if (error != NO_ERROR) {
+  //     Serial.print("Error trying to execute getDataReadyStatus(): ");
+  //     errorToString(error, errorMessage, sizeof errorMessage);
+  //     Serial.println(errorMessage);
+  //     return false;
+  //   }
+  // }
   //
   // If ambient pressure compenstation during measurement
   // is required, you should call the respective functions here.
@@ -85,8 +88,10 @@ void update(uint16_t &co2Concentration, float &temperature,
     Serial.print("Error trying to execute readMeasurement(): ");
     errorToString(error, errorMessage, sizeof errorMessage);
     Serial.println(errorMessage);
-    return;
+    return false;
   }
+
+  return true;
 }
 
 }  // namespace Sensor

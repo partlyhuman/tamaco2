@@ -2,6 +2,8 @@
 
 #include <U8g2lib.h>
 
+#include "prefs.h"
+
 namespace Display {
 
 U8G2_SSD1306_72X40_ER_F_HW_I2C u8g2(U8G2_R2, U8X8_PIN_NONE, 6, 5);
@@ -11,8 +13,10 @@ void setup() {
   u8g2.enableUTF8Print();
 }
 
-void update(uint16_t co2Concentration, float temperature,
-            float relativeHumidity) {
+void drawSensor(uint16_t co2Concentration, float temperature,
+                float relativeHumidity) {
+  u8g2.setContrast(MAX(Prefs::brightness, 4));
+
   u8g2.clearBuffer();
   u8g2.setFontMode(1);
   u8g2.setBitmapMode(1);
@@ -25,7 +29,12 @@ void update(uint16_t co2Concentration, float temperature,
   u8g2.setFont(u8g2_font_6x12_tf);
   u8g2.setCursor(1, 9);
   // u8g2.printf("%3.1f°C", temperature);
-  u8g2.printf("%2.0f°C", roundf(temperature));
+  if (Prefs::units == Prefs::TempUnits::F) {
+    temperature = temperature * 9.0 / 5.0 + 32.0;
+    u8g2.printf("%.0f°F", roundf(temperature));
+  } else {
+    u8g2.printf("%.0f°C", roundf(temperature));
+  }
 
   u8g2.setFont(u8g2_font_6x12_tr);
   u8g2.setCursor(54, 9);
@@ -41,6 +50,20 @@ void update(uint16_t co2Concentration, float temperature,
   // u8g2.setFontDirection(1);
   // u8g2.drawStr(65, 17, "PPM");
 
+  u8g2.updateDisplay();
+}
+
+void drawMenu(const char* label, const char* value) {
+  u8g2.setContrast(MAX(Prefs::brightness, 4));
+
+  u8g2.clearBuffer();
+  u8g2.setFontMode(1);
+  u8g2.setBitmapMode(1);
+  u8g2.setFont(u8g2_font_profont17_tr);
+  u8g2.setCursor(2, 16);
+  u8g2.print(label);
+  u8g2.setCursor(2, 34);
+  u8g2.printf(value);
   u8g2.updateDisplay();
 }
 

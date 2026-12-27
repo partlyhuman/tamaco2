@@ -5,7 +5,7 @@
 namespace Sensor {
 
 void setup();
-void update(uint16_t &co2Concentration, float &temperature,
+bool update(uint16_t &co2Concentration, float &temperature,
             float &relativeHumidity);
 
 }  // namespace Sensor
