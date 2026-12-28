@@ -5,15 +5,16 @@ namespace Prefs {
 
 enum class Screen {
   None = 0,
-  SamplePeriod,
+  // SamplePeriod,
   Brightness,
   TempUnits,
-  TempCalibration,
+  // TempCalibration,
   COUNT
 };
 
 enum class TempUnits { C, F };
 
+const int BUTTON_PIN{9};
 extern TempUnits units;
 extern Screen screen;
 extern int refresh;

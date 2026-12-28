@@ -4,6 +4,8 @@
 namespace Display {
 
 void setup();
+
+void redrawLastSensor();
 void drawSensor(uint16_t co2Concentration, float temperature,
                 float relativeHumidity);
 

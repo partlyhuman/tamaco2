@@ -21,9 +21,11 @@ void setup() {
   Wire.setPins(5, 6);
   Wire.begin();
   Display::setup();
-  Sensor::setup();
   BTLE::setup();
   Display::drawSensor(co2Concentration, temperature, relativeHumidity);
+
+  delay(500);
+  Sensor::setup(digitalRead(Prefs::BUTTON_PIN) == LOW);
 }
 
 void loop() {

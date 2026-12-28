@@ -4,7 +4,8 @@
 
 namespace Sensor {
 
-void setup();
+void setup(bool reset);
+
 bool update(uint16_t &co2Concentration, float &temperature,
             float &relativeHumidity);
 

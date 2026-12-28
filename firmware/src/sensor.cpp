@@ -11,7 +11,7 @@ SensirionI2cScd4x sensor;
 static char errorMessage[64];
 static int16_t error;
 
-void setup() {
+void setup(bool reset) {
   sensor.begin(Wire, SCD41_I2C_ADDR_62);
 
   // Ensure sensor is in clean state
@@ -28,12 +28,23 @@ void setup() {
     Serial.println(errorMessage);
   }
 
+  if (reset) {
+    Serial.println("RESETTING SENSOR");
+    sensor.performFactoryReset();
+    if (error != NO_ERROR) {
+      Serial.print("Error trying to factory reset: ");
+      errorToString(error, errorMessage, sizeof errorMessage);
+      Serial.println(errorMessage);
+    }
+  }
+
   error = sensor.reinit();
   if (error != NO_ERROR) {
     Serial.print("Error trying to execute reinit(): ");
     errorToString(error, errorMessage, sizeof errorMessage);
     Serial.println(errorMessage);
   }
+
   //
   // If temperature offset and/or sensor altitude compensation
   // is required, you should call the respective functions here.
@@ -53,6 +64,8 @@ void setup() {
   // For SCD41, you can also check out the single shot measurement example.
   //
 }
+
+void start() {}
 
 bool update(uint16_t &co2Concentration, float &temperature,
             float &relativeHumidity) {

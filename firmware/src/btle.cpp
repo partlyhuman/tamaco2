@@ -78,8 +78,8 @@ void setup() {
   advertising->addServiceUUID(SERVICE_CO2);
   advertising->setScanResponse(true);
   // functions that help with iPhone connections issue
-  //   advertising->setMinPreferred(0x06);
-  //   advertising->setMaxPreferred(0x12);
+  advertising->setMinPreferred(0x06);
+  advertising->setMaxPreferred(0x12);
   BLEDevice::startAdvertising();
 }
 
