@@ -48,15 +48,11 @@ void drawSensor(uint16_t c, float t, float rh) {
   if (!(co2Concentration == 0 && temperature == 0 && relativeHumidity == 0)) {
     u8g2.setFont(u8g2_font_6x12_tf);
     u8g2.setCursor(1, 9);
-    // u8g2.printf("%3.1f°C", temperature);
     if (Prefs::units == Prefs::TempUnits::F) {
-      temperature = temperature * 9.0 / 5.0 + 32.0;
-      u8g2.printf("%.0f°F", roundf(temperature));
+      u8g2.printf("%.0f°F", roundf(temperature * 9.0 / 5.0 + 32.0));
     } else {
       u8g2.printf("%.0f°C", roundf(temperature));
     }
-
-    u8g2.setFont(u8g2_font_6x12_tr);
     u8g2.setCursor(54, 9);
     u8g2.printf("%2.0f%%", relativeHumidity);
   }
