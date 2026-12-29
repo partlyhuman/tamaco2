@@ -1,0 +1,99 @@
+@font-face {
+    font-family: ProFont;
+    src: url(ProFontWindows.ttf);
+}
+
+:root {
+    --green: #00ff00;
+    --yellow: #ffff00;
+    --red: #ff0000;
+}
+
+html {
+    color-scheme: light dark;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    font-family: ProFont, system-ui;
+}
+
+section.connect {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.connected section:not(.connected) {
+    display: none;
+}
+
+body:not(.connected) section.connected {
+    display: none;
+}
+
+section.help {
+    font-size: 2vw;
+    max-width: 40em;
+    margin-top: 1em;
+    text-align: center;
+}
+
+button {
+    font-family: ProFont, system-ui;
+    padding: 0.25em 1em;
+    font-size: 5vw;
+}
+
+.number {
+    font-size: 15vw;
+}
+
+@media screen and (max-width: 768px) {
+    .number {
+        font-size: 32vw;
+    }
+}
+
+.row {
+    display: flex;
+    flex-direction: row;
+    gap: 2%;
+    align-items: baseline;
+}
+
+.co2 {
+    /*border: 1px solid white;*/
+    text-align: right;
+    width: 2.25em;
+    height: 1em;
+}
+
+label[for=co2] {
+    font-size: 25%;
+}
+
+
+.level {
+    flex: 1;
+    height: 1.5vw;
+    border-style: solid;
+    border-width: 2px;
+    border-color: var(--level-color);
+}
+
+.level.filled {
+    background-color: var(--level-color);
+}
+
+.green {
+    --level-color: var(--green);
+}
+
+.yellow {
+    --level-color: var(--yellow);
+}
+
+.red {
+    --level-color: var(--red);
+}

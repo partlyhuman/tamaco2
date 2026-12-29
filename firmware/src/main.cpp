@@ -32,7 +32,7 @@ void loop() {
   Prefs::update();
   if (Prefs::screen == Prefs::Screen::None) {
     if (Sensor::update(co2Concentration, temperature, relativeHumidity)) {
-      Serial.printf("%d PPM\n", co2Concentration);
+      Serial.printf("%d PPM %0.2f C\n", co2Concentration, temperature);
       Display::drawSensor(co2Concentration, temperature, relativeHumidity);
       BTLE::update(co2Concentration, temperature, relativeHumidity);
     }
