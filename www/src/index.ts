@@ -1,23 +1,23 @@
 import {Device} from "./Device";
 
+const $ = (str: string) => document.querySelector(str)!!;
 const device = new Device();
-const LIMIT_YELLOW = 1000;
-const LIMIT_RED = 1400;
-const NOTIFICATION_REPEAT_MS = 2 * 60 * 1000;
 let previousCo2 = 0;
 let lastNotificationTimes = [0, 0, 0];
 
-const $ = (str: string) => document.querySelector(str)!!;
-const $co2 = $('.co2');
-
-function makeSvg(color: string) {
-    return "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle r="50" cx="50" cy="50" fill="${color}"></circle></svg>`);
-}
+const LIMIT_YELLOW = 1000;
+const LIMIT_RED = 1400;
+const NOTIFICATION_REPEAT_MS = 2 * 60 * 1000;
 
 const levelVars = ["--green", "--yellow", "--red"];
 const levelColors = levelVars.map(s => window.getComputedStyle(document.body).getPropertyValue(s));
-const levelSvgs = levelColors.map(makeSvg);
+const levelSvgs = levelColors.map(makeSvgCircle);
 const levelBars = [$('.level.green'), $('.level.yellow'), $('.level.red')];
+const $co2 = $('.co2');
+
+function makeSvgCircle(color: string) {
+    return "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle r="50" cx="50" cy="50" fill="${color}"></circle></svg>`);
+}
 
 function setFavicon(dataUri: string) {
     const link: HTMLLinkElement =
@@ -106,6 +106,6 @@ async function go() {
     device.addEventListener("update", onUpdate);
 }
 
-setFavicon(makeSvg("#808080"));
+// Start out with indeterminate colour (otherwise remembers last value from cache)
+setFavicon(makeSvgCircle("#808080"));
 $("button#connect").addEventListener("click", go);
-
