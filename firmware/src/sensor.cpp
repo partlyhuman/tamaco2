@@ -38,8 +38,9 @@ void setup(bool reset) {
     }
   }
 
-  sensor.setTemperatureOffset(7.0);
-  sensor.persistSettings();
+  // -- currently manual process
+  // sensor.setTemperatureOffset(15.0);
+  // sensor.persistSettings();
 
   error = sensor.reinit();
   if (error != NO_ERROR) {
